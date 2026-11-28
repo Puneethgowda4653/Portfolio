@@ -1,0 +1,64 @@
+%PDF-1.4
+1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj
+2 0 obj << /Type /Pages /Kids [3 0 R 5 0 R] /Count 2 >> endobj
+3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 7 0 R /F2 8 0 R >> >> >> endobj
+4 0 obj << /Length 2696 >> stream
+0 0 0 rg
+BT /F2 16 Tf 48 755.0 Td (PUNEETH J GOWDA) Tj ET
+BT /F1 10 Tf 48 733.8 Td (Cloud Engineer | Google Cloud \(GCP\) & AWS | Docker, Kubernetes, Terraform, CI/CD | Linux) Tj ET
+BT /F1 9.5 Tf 48 718.6 Td (Bengaluru, India \(Open to relocate\) | puneeth.j.gowda2002@gmail.com | +91 70908 00498) Tj ET
+BT /F1 9.5 Tf 48 703.9 Td (LinkedIn: linkedin.com/in/puneethjgowda | GitHub: github.com/Puneethgowda4653) Tj ET
+BT /F2 11 Tf 48 683.2 Td (PROFESSIONAL SUMMARY) Tj ET
+BT /F1 9.5 Tf 48 667.0 Td (Cloud Engineer with 1.2+ years taking applications from code to production on GCP and AWS.) Tj ET
+BT /F1 9.5 Tf 48 652.3 Td (Deploys containerized services with Docker & Kubernetes, automates CI/CD via GitHub Actions,) Tj ET
+BT /F1 9.5 Tf 48 637.6 Td (and monitors with Prometheus & Grafana. Cut deployment issues 30%; runs prod for 40+ staff.) Tj ET
+BT /F2 11 Tf 48 616.9 Td (TECHNICAL SKILLS) Tj ET
+BT /F1 9.5 Tf 48 600.7 Td (Cloud Platforms: GCP \(Cloud Run, Firebase, Cloud Storage\), AWS \(IAM, VPC, S3, Lambda, ELB\)) Tj ET
+BT /F1 9.5 Tf 48 586.0 Td (Containers & Orchestration: Docker, Kubernetes, Helm | IaC: Terraform, Ansible) Tj ET
+BT /F1 9.5 Tf 48 571.3 Td (CI/CD & GitOps: GitHub Actions, Jenkins, GitLab CI, ArgoCD, Git | OS: Linux, Bash, Python) Tj ET
+BT /F1 9.5 Tf 48 556.6 Td (Monitoring & Security: Prometheus, Grafana, Cloud Logging, Nginx, VPC, IAM, Rate Limiting) Tj ET
+BT /F1 9.5 Tf 48 541.9 Td (Backend & Data: FastAPI, Flask, Node.js, Celery, PostgreSQL, MySQL, MongoDB, Redis, Supabase) Tj ET
+BT /F1 9.5 Tf 48 527.2 Td (AI & Automation: LLM Deployment, Google Gemini, Amazon Bedrock, LangChain, Claude Code, Cursor) Tj ET
+BT /F2 11 Tf 48 506.5 Td (PROFESSIONAL EXPERIENCE) Tj ET
+BT /F2 10 Tf 48 490.3 Td (Junior AI Engineer | Infopace Management Pvt. Ltd., Bengaluru \(Aug 2025 - Present\)) Tj ET
+BT /F1 9.5 Tf 48 475.1 Td (- Replaced paper processes for 40+ employees via Cloud Run & Firebase HR platform with CI/CD.) Tj ET
+BT /F1 9.5 Tf 48 460.4 Td (- Shipped AI pitch deck generator \(~2 min 12-slide deck\) on FastAPI with async jobs & storage.) Tj ET
+BT /F1 9.5 Tf 48 445.7 Td (- Cut manual effort 40% automating Python pipelines over 10K+ records & 50+ KPIs per cycle.) Tj ET
+BT /F1 9.5 Tf 48 431.0 Td (- Added validation, error handling & output checks to keep production AI services stable.) Tj ET
+BT /F2 10 Tf 48 416.3 Td (Cloud Application Developer Intern | Rooman Technologies, Bengaluru \(Sep 2024 - Feb 2025\)) Tj ET
+BT /F1 9.5 Tf 48 401.1 Td (- Cut deployment issues 30% using Docker, Kubernetes, and Python CI/CD cloud automation.) Tj ET
+BT /F1 9.5 Tf 48 386.4 Td (- Deployed, monitored, and troubleshot dev & prod cloud applications on Linux servers.) Tj ET
+endstream endobj
+5 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 6 0 R /Resources << /Font << /F1 7 0 R /F2 8 0 R >> >> >> endobj
+6 0 obj << /Length 1345 >> stream
+0 0 0 rg
+BT /F2 11 Tf 48 755.0 Td (KEY PROJECTS) Tj ET
+BT /F2 10 Tf 48 738.8 Td (HR Automation Platform: Production Deployment \(Cloud Run, Firebase, Docker, GitHub Actions\)) Tj ET
+BT /F1 9.5 Tf 48 723.6 Td (- Containerized serverless auto-scaling platform with Redis caching & zero-touch CI/CD for 40+ staff.) Tj ET
+BT /F2 10 Tf 48 708.9 Td (iPreneur: AI Pitch Deck Studio \(FastAPI, React, PostgreSQL, Google Cloud, Google Gemini\)) Tj ET
+BT /F1 9.5 Tf 48 693.7 Td (- Async background jobs keep long-running LLM generation off the API path with cloud file storage.) Tj ET
+BT /F2 10 Tf 48 679.0 Td (MailOps: Bulk Email Campaign Platform \(Flask, Celery, MongoDB, Redis\)) Tj ET
+BT /F1 9.5 Tf 48 663.8 Td (- Multi-tenant scheduled campaigns on Celery + Redis with Google sign-in, encrypted secrets & limits.) Tj ET
+BT /F2 10 Tf 48 649.1 Td (Business Risk Assessment Platform \(Node.js, Express, React, Supabase\)) Tj ET
+BT /F1 9.5 Tf 48 633.9 Td (- Solo-built multi-user app scoring 80 questions across 18 risk domains with PDF report export.) Tj ET
+BT /F2 11 Tf 48 613.2 Td (EDUCATION) Tj ET
+BT /F1 9.5 Tf 48 597.0 Td (B.E., Computer Science and Engineering \(AI\) - Sri Venkateshwara College of Engg \(2022 - 2025\)) Tj ET
+BT /F1 9.5 Tf 48 582.3 Td (Diploma in Computer Science and Engineering - Nitte Meenakshi Institute of Technology) Tj ET
+endstream endobj
+7 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj
+8 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >> endobj
+xref
+0 9
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000121 00000 n 
+0000000257 00000 n 
+0000003005 00000 n 
+0000003141 00000 n 
+0000004538 00000 n 
+0000004608 00000 n 
+trailer << /Size 9 /Root 1 0 R >>
+startxref
+4683
+%%EOF

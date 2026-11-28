@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Puneeth J Gowda — AI Engineer | GenAI, LLM Apps, Cloud &amp; DevOps</title>
+    <meta
+      name="description"
+      content="Portfolio of Puneeth J Gowda — AI Engineer &amp; Cloud/DevOps Engineer in Bengaluru building production multi-agent LLM apps, FastAPI backends, and GCP/Kubernetes CI/CD pipelines."
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Open Graph / LinkedIn / WhatsApp Preview -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Puneeth J Gowda — AI Engineer | GenAI, LLM Apps, Cloud &amp; DevOps" />
+    <meta
+      property="og:description"
+      content="Shipping multi-agent Gemini apps (~2 min 12-slide decks) and production GCP Cloud Run &amp; Kubernetes systems (-30% deployment issues)."
+    />
+    <meta property="og:image" content="/images/portrait-slate.jpg" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Puneeth J Gowda — AI, Cloud &amp; DevOps Engineer" />
+    <meta
+      name="twitter:description"
+      content="AI Engineer &amp; Cloud/DevOps Engineer in Bengaluru. Multi-agent LLMs, FastAPI, Docker, Kubernetes, GCP Cloud Run."
+    />
+    <meta name="twitter:image" content="/images/portrait-slate.jpg" />
+
+    <!-- Fonts: Inter & Manrope -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Optional Analytics Placeholder (replace with your Google Analytics GA4 or Umami script) -->
+    <!-- <script defer src="https://cloud.umami.is/script.js" data-website-id="YOUR_UMAMI_ID"></script> -->
+
+    <!-- Initialize persisted theme before first paint (defaults to light Pinterest chrome; toggleable to dark) -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('portfolio-theme');
+          if (saved === 'dark') {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="bg-[#ffffff] text-[#33332e] antialiased transition-colors dark:bg-[#111214] dark:text-[#e5e5e0] selection:bg-[#e60023]/15">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

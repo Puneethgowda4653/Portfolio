@@ -1,0 +1,50 @@
+%PDF-1.4
+1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj
+2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj
+3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> >> endobj
+4 0 obj << /Length 2989 >> stream
+0 0 0 rg
+BT /F2 16 Tf 48 755.0 Td (PUNEETH J GOWDA) Tj ET
+BT /F1 11 Tf 48 733.8 Td (AI Engineer | GenAI, LLM Apps, Cloud & DevOps) Tj ET
+BT /F1 9.5 Tf 48 717.6 Td (Bengaluru, India | puneeth.49.gowda@gmail.com | +91 70908 00498 | Open to relocate) Tj ET
+BT /F1 9.5 Tf 48 702.9 Td (LinkedIn: linkedin.com/in/puneethjgowda | GitHub: github.com/Puneethgowda4653) Tj ET
+BT /F2 11 Tf 48 682.2 Td (SUMMARY) Tj ET
+BT /F1 9.5 Tf 48 666.0 Td (AI & Cloud Engineer with 1.5+ years shipping multi-agent LLM applications, FastAPI/Node) Tj ET
+BT /F1 9.5 Tf 48 651.3 Td (backends, and containerized GCP Cloud Run & Kubernetes deployments via CI/CD.) Tj ET
+BT /F2 11 Tf 48 630.6 Td (EXPERIENCE) Tj ET
+BT /F2 10 Tf 48 614.4 Td (Junior AI Engineer | Infopace Management Pvt. Ltd., Bengaluru \(Aug 2025 - Present\)) Tj ET
+BT /F1 9.5 Tf 48 599.2 Td (- Built multi-agent Gemini + FastAPI pipeline generating 12-slide decks in ~2 minutes.) Tj ET
+BT /F1 9.5 Tf 48 584.5 Td (- Owned HR platform on GCP Cloud Run & Firebase with CI/CD, moving 40+ staff off paper.) Tj ET
+BT /F1 9.5 Tf 48 569.8 Td (- Automated Python/ML pipelines over 10K+ records & 50+ KPIs \(-40% effort, +25% accuracy\).) Tj ET
+BT /F1 9.5 Tf 48 555.1 Td (- Built auditable AI scoring framework evaluating 30+ business cases; triaged cross-layer logs.) Tj ET
+BT /F2 10 Tf 48 540.4 Td (Cloud Application Developer Intern | Rooman Technologies, Bengaluru \(Sep 2024 - Feb 2025\)) Tj ET
+BT /F1 9.5 Tf 48 525.2 Td (- Cut deployment issues 30% using Docker, Kubernetes, and Python CI/CD automation.) Tj ET
+BT /F2 11 Tf 48 504.5 Td (FEATURED PROJECTS) Tj ET
+BT /F1 9.5 Tf 48 488.3 Td (- iPreneur: AI Pitch Deck Studio \(FastAPI, Gemini Multi-Agent, Playwright, React, PostgreSQL\)) Tj ET
+BT /F1 9.5 Tf 48 473.6 Td (- Business Risk Assessment Platform \(Node.js, Express, React, TypeScript, Supabase; 80 Q / 18 domains\)) Tj ET
+BT /F1 9.5 Tf 48 458.9 Td (- MailOps: Multi-Tenant Bulk Email Engine \(Flask, Celery, Redis, MongoDB, Google OAuth\)) Tj ET
+BT /F1 9.5 Tf 48 444.2 Td (- GTM Strategy Generator \(Python, Flask, Google Gemini, React, Supabase\)) Tj ET
+BT /F2 11 Tf 48 423.5 Td (SKILLS) Tj ET
+BT /F1 9.5 Tf 48 407.3 Td (AI/ML & LLMs: Gemini, LangChain, LlamaIndex, RAG, MCP, Bedrock, PyTorch, TensorFlow, Hugging Face) Tj ET
+BT /F1 9.5 Tf 48 392.6 Td (Cloud & DevOps: GCP \(Cloud Run, Firebase\), AWS, Docker, Kubernetes, Helm, Terraform, GitHub Actions) Tj ET
+BT /F1 9.5 Tf 48 377.9 Td (Backend & Data: Python, FastAPI, Flask, Node.js, React, TypeScript, PostgreSQL, MongoDB, Redis) Tj ET
+BT /F2 11 Tf 48 357.2 Td (EDUCATION & CERTIFICATIONS) Tj ET
+BT /F1 9.5 Tf 48 341.0 Td (B.E., Computer Science \(Artificial Intelligence\) - Sri Venkateshwara College of Engg \(2022 - 2025\)) Tj ET
+BT /F1 9.5 Tf 48 326.3 Td (Diploma, Computer Science Engineering - Nitte Meenakshi Institute of Technology \(2018 - 2021\)) Tj ET
+BT /F1 9.5 Tf 48 311.6 Td (Certs: Microsoft AI Skills Challenge \(Azure AI\) | Accenture Data Analytics | MongoDB Basics) Tj ET
+endstream endobj
+5 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj
+6 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >> endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000003292 00000 n 
+0000003362 00000 n 
+trailer << /Size 7 /Root 1 0 R >>
+startxref
+3437
+%%EOF
