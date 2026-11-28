@@ -141,9 +141,12 @@ export function ContactFooter() {
         <div className="mx-auto flex max-w-[1280px] flex-col items-center justify-between gap-4 sm:flex-row sm:pr-44">
           <div className="text-center sm:text-left">
             <div className="flex items-center justify-center gap-2 sm:justify-start">
-              <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#e60023] text-[10px] font-bold text-[#ffffff]">
-                P
-              </span>
+              <img
+                src={SITE_CONFIG.portraits.circle}
+                alt={SITE_CONFIG.name}
+                loading="lazy"
+                className="h-6 w-6 rounded-full object-cover object-top ring-1 ring-[#dadad3] dark:ring-[#2a2d35]"
+              />
               <span className="font-bold text-[#000000] dark:text-[#ffffff]">
                 {SITE_CONFIG.name}
               </span>

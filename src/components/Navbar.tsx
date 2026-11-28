@@ -34,9 +34,11 @@ export function Navbar({
       <div className="mx-auto flex h-full max-w-[1280px] items-center justify-between gap-3 px-4 sm:px-6">
         {/* Left Brand */}
         <a href="#top" className="pin-focus flex shrink-0 items-center gap-2.5 rounded-full">
-          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#e60023] text-sm font-bold text-[#ffffff]">
-            P
-          </span>
+          <img
+            src={SITE_CONFIG.portraits.circle}
+            alt={SITE_CONFIG.name}
+            className="h-9 w-9 rounded-full object-cover object-top ring-1 ring-[#dadad3] dark:ring-[#2a2d35]"
+          />
           <span className="hidden text-[15px] font-bold tracking-tight text-[#000000] sm:inline dark:text-[#ffffff]">
             {SITE_CONFIG.name}
           </span>
