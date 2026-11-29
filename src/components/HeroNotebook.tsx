@@ -97,11 +97,11 @@ export function HeroNotebook() {
         />
 
         <div className="leather-cover relative z-10 rounded-[36px] p-3 shadow-[0_22px_56px_rgba(0,0,0,0.58)] sm:rounded-[48px] sm:p-5">
-          {/* TOP NOTEBOOK PAGE (tilts slightly back at spine on scroll) */}
+          {/* TOP NOTEBOOK PAGE (tilts slightly back at spine on scroll; z-30 without overflow-hidden so Resume dropdown opens cleanly over spine) */}
           <div
             ref={topPageRef}
             style={{ transformOrigin: '50% 100%' }}
-            className="paper-graph relative overflow-hidden rounded-t-[26px] rounded-b-[6px] border-t border-[#fff6ed]/70 px-6 py-8 text-[#171717] shadow-inner will-change-transform sm:rounded-t-[36px] sm:px-10 sm:py-10"
+            className="paper-graph relative z-30 rounded-t-[26px] rounded-b-[6px] border-t border-[#fff6ed]/70 px-6 py-8 text-[#171717] shadow-inner will-change-transform sm:rounded-t-[36px] sm:px-10 sm:py-10"
           >
             <div className="grid items-center gap-8 lg:grid-cols-12">
               {/* Left Narrative Column (7 cols) */}

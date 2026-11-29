@@ -77,24 +77,16 @@ export function CuttingMatProjects() {
       id="projects"
       className="relative scroll-mt-16 overflow-x-clip px-4 pt-12 pb-20 text-[#f2e3cf] sm:px-8 sm:pt-16"
     >
-      {/* Top Workbench Doodle sitting right on the cutting mat edge */}
+      {/* Top Woodcut Workbench Builder Vignette perched on top rim of the cutting mat */}
       <div
         aria-hidden="true"
-        className="mx-auto -mb-3 flex max-w-[1160px] justify-center"
+        className="mx-auto -mb-8 flex max-w-[1160px] justify-center"
       >
-        <svg width="260" height="72" viewBox="0 0 260 72" fill="none" className="text-[#e35342]">
-          <path
-            d="M36 66c22-18 52-24 94-24s72 6 94 24"
-            stroke="currentColor"
-            strokeWidth="2.2"
-            strokeDasharray="5 5"
-          />
-          <rect x="96" y="16" width="68" height="42" rx="7" stroke="currentColor" strokeWidth="2.2" fill="#212121" />
-          <polyline points="112,33 121,39 112,45" stroke="#f2e3cf" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-          <line x1="127" y1="45" x2="144" y2="45" stroke="#f2e3cf" strokeWidth="2.2" strokeLinecap="round" />
-          <circle cx="80" cy="48" r="5" stroke="currentColor" strokeWidth="2" />
-          <circle cx="180" cy="48" r="5" stroke="currentColor" strokeWidth="2" />
-        </svg>
+        <img
+          src="/images/art-workbench-spot.jpg"
+          alt=""
+          className="h-auto w-[340px] select-none mix-blend-screen sm:w-[400px]"
+        />
       </div>
 
       {/* Layered Terracotta Backing Sheet (-1.2deg) under Rotated Dark Cutting Mat (+0.6deg) */}

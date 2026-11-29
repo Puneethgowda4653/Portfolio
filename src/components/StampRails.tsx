@@ -6,115 +6,131 @@ interface StampDef {
   id: string;
   label: string;
   variant: StampVariant;
-  icon: (stroke: string) => ReactNode;
+  icon: (ink: string, accentBg: string) => ReactNode;
 }
 
+// High-density woodcut / linocut inspired postage stamps (56x59px) matching reference rhythm
 const STAMP_DEFINITIONS: StampDef[] = [
   {
-    id: 'neural-diamond',
-    label: 'Neural AI',
-    variant: 'coral',
-    icon: (stroke) => (
-      <g stroke={stroke} strokeWidth="2.1" fill="none" strokeLinecap="round" strokeLinejoin="round">
-        <polygon points="22,6 38,22 22,38 6,22" />
-        <circle cx="22" cy="22" r="4" />
-        <path d="M22 12v6M22 26v6M12 22h6M26 22h6" />
-      </g>
-    ),
-  },
-  {
-    id: 'terminal-window',
-    label: 'CLI / Automation',
+    id: 'diamond-flora',
+    label: 'Neural Constellations',
     variant: 'dark',
-    icon: (stroke) => (
-      <g stroke={stroke} strokeWidth="2.1" fill="none" strokeLinecap="round" strokeLinejoin="round">
-        <rect x="7" y="9" width="30" height="24" rx="4" />
-        <line x1="7" y1="16" x2="37" y2="16" />
-        <circle cx="11.5" cy="12.5" r="1" fill={stroke} />
-        <circle cx="15.5" cy="12.5" r="1" fill={stroke} />
-        <polyline points="13,22 18,25.5 13,29" />
-        <line x1="21" y1="29" x2="29" y2="29" />
+    icon: (ink) => (
+      <g fill="none" stroke={ink} strokeLinecap="round" strokeLinejoin="round">
+        <polygon points="22,3 41,22 22,41 3,22" strokeWidth="1.8" />
+        <polygon points="22,7 37,22 22,37 7,22" strokeWidth="1" strokeDasharray="2 2" />
+        <path d="M22 10c3 5 3 9 0 12-3-3-3-7 0-12Z" fill={ink} />
+        <path d="M22 22c5-3 9-3 12 0-3 3-7 3-12 0Z" fill={ink} />
+        <path d="M22 22c3 5 3 9 0 12-3-3-3-7 0-12Z" fill={ink} />
+        <path d="M10 22c3-3 7-3 12 0-3 3-7 3-12 0Z" fill={ink} />
+        <circle cx="22" cy="22" r="2.2" fill="#212121" />
       </g>
     ),
   },
   {
-    id: 'k8s-helm',
+    id: 'browser-cursor',
+    label: 'Production UI & Tools',
+    variant: 'coral',
+    icon: (ink, bg) => (
+      <g>
+        <rect x="6" y="7" width="32" height="29" rx="3" fill="none" stroke={ink} strokeWidth="2.2" />
+        <line x1="6" y1="14" x2="38" y2="14" stroke={ink} strokeWidth="2" />
+        <circle cx="10.5" cy="10.5" r="1.3" fill={ink} />
+        <circle cx="15" cy="10.5" r="1.3" fill={ink} />
+        <circle cx="19.5" cy="10.5" r="1.3" fill={ink} />
+        <polygon points="16,18 30,24 23,26 26,33 22,34 19,27 15,30" fill={ink} stroke={bg} strokeWidth="0.8" />
+      </g>
+    ),
+  },
+  {
+    id: 'owl-sentinel',
+    label: 'Monitoring & Observability',
+    variant: 'dark',
+    icon: (ink) => (
+      <g>
+        <rect x="5" y="5" width="34" height="34" rx="4" fill="none" stroke={ink} strokeWidth="1.6" />
+        <path d="M8 34c5-5 10-8 14-8s9 3 14 8" fill="none" stroke={ink} strokeWidth="1.8" />
+        <path d="M15 30c-1-7 1-14 7-17 6 3 8 10 7 17H15Z" fill={ink} />
+        <circle cx="19.5" cy="18.5" r="2.3" fill="#171717" />
+        <circle cx="24.5" cy="18.5" r="2.3" fill="#171717" />
+        <circle cx="19.5" cy="18.5" r="0.9" fill={ink} />
+        <circle cx="24.5" cy="18.5" r="0.9" fill={ink} />
+        <path d="M14 14l4 2M30 14l-4 2" stroke={ink} strokeWidth="2" strokeLinecap="round" />
+      </g>
+    ),
+  },
+  {
+    id: 'terminal-crest',
+    label: 'FastAPI & Linux Runtime',
+    variant: 'coral',
+    icon: (ink, bg) => (
+      <g>
+        <path d="M10 11h24v20c0 5-12 9-12 9s-12-4-12-9V11Z" fill={ink} />
+        <polyline points="15,18 20,22 15,26" fill="none" stroke={bg} strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+        <line x1="22" y1="26" x2="29" y2="26" stroke={bg} strokeWidth="2.4" strokeLinecap="round" />
+        <path d="M7 9l4 2M37 9l-4 2" stroke={ink} strokeWidth="2" strokeLinecap="round" />
+      </g>
+    ),
+  },
+  {
+    id: 'cloud-bowl',
     label: 'Kubernetes Cluster',
-    variant: 'coral',
-    icon: (stroke) => (
-      <g stroke={stroke} strokeWidth="2.1" fill="none" strokeLinecap="round" strokeLinejoin="round">
-        <polygon points="22,7 35,14.5 35,29.5 22,37 9,29.5 9,14.5" />
-        <circle cx="22" cy="22" r="5" />
-        <path d="M22 7v10M35 14.5l-8.5 5M35 29.5l-8.5-5M22 37V27M9 29.5l8.5-5M9 14.5l8.5 5" />
-      </g>
-    ),
-  },
-  {
-    id: 'cloud-mesh',
-    label: 'Cloud Infra',
     variant: 'dark',
-    icon: (stroke) => (
-      <g stroke={stroke} strokeWidth="2.1" fill="none" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M13 30h19a6 6 0 0 0 1-11.9A8.5 8.5 0 0 0 16.5 16 6.5 6.5 0 0 0 13 30Z" />
-        <circle cx="18" cy="24" r="1.4" fill={stroke} />
-        <circle cx="26" cy="24" r="1.4" fill={stroke} />
-        <line x1="19.5" y1="24" x2="24.5" y2="24" />
+    icon: (ink) => (
+      <g>
+        <circle cx="22" cy="22" r="16" fill="none" stroke={ink} strokeWidth="1.8" />
+        <circle cx="22" cy="22" r="12.5" fill="none" stroke={ink} strokeWidth="1" strokeDasharray="2 2" />
+        <polygon points="22,10 31,15.5 31,27.5 22,33 13,27.5 13,15.5" fill={ink} />
+        <circle cx="22" cy="21.5" r="3.5" fill="#171717" />
+        <path d="M22 10v8M31 15.5l-6 4M31 27.5l-6-4M22 33v-8M13 27.5l6-4M13 15.5l6 4" stroke="#171717" strokeWidth="1.5" />
       </g>
     ),
   },
   {
-    id: 'rag-stack',
-    label: 'RAG Memory',
+    id: 'wavy-glyph',
+    label: 'Agentic Data Flows',
     variant: 'coral',
-    icon: (stroke) => (
-      <g stroke={stroke} strokeWidth="2.1" fill="none" strokeLinecap="round" strokeLinejoin="round">
-        <rect x="9" y="8" width="20" height="24" rx="2.5" />
-        <path d="M14 14h10M14 19h10M14 24h6" />
-        <circle cx="31" cy="29" r="5.5" fill="none" />
-        <line x1="35" y1="33" x2="38.5" y2="36.5" />
+    icon: (ink) => (
+      <g fill="none" stroke={ink} strokeWidth="2.4" strokeLinecap="round">
+        <path d="M10 10c6 2 8-4 14-2s8 6 10 10" />
+        <path d="M8 18c8-3 10 6 16 2s8-5 12 0" />
+        <path d="M9 27c7 4 10-5 15-1s7 6 11 1" />
+        <path d="M13 35c6-2 10 3 16 0" />
+        <circle cx="31" cy="14" r="2.2" fill={ink} stroke="none" />
       </g>
     ),
   },
   {
-    id: 'git-seal',
-    label: 'Git / CI/CD',
+    id: 'rag-scroll',
+    label: 'RAG & Vector Knowledge',
     variant: 'dark',
-    icon: (stroke) => (
-      <g stroke={stroke} strokeWidth="2.1" fill="none" strokeLinecap="round" strokeLinejoin="round">
-        <circle cx="15" cy="12" r="3" />
-        <circle cx="15" cy="32" r="3" />
-        <circle cx="30" cy="18" r="3" />
-        <path d="M15 15v14M15 26c0-5 15-3 15-5" />
+    icon: (ink) => (
+      <g>
+        <path d="M11 8h18c3 0 5 2 5 5v20c0 3-2 5-5 5H11c-2 0-3-2-3-4V12c0-2 1-4 3-4Z" fill="none" stroke={ink} strokeWidth="2" />
+        <path d="M13 15h14M13 20h14M13 25h9" stroke={ink} strokeWidth="2.2" strokeLinecap="round" />
+        <circle cx="31" cy="30" r="6" fill="#171717" stroke={ink} strokeWidth="2" />
+        <line x1="35" y1="34" x2="39" y2="38" stroke={ink} strokeWidth="2.4" strokeLinecap="round" />
       </g>
     ),
   },
   {
-    id: 'spark-agent',
-    label: 'Agentic Loops',
+    id: 'botanical-sprout',
+    label: 'Crafted With Care',
     variant: 'coral',
-    icon: (stroke) => (
-      <g stroke={stroke} strokeWidth="2.1" fill="none" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M22 6c2 9 7 14 16 16-9 2-14 7-16 16-2-9-7-14-16-16 9-2 14-7 16-16Z" />
-        <circle cx="22" cy="22" r="2.2" fill={stroke} />
-      </g>
-    ),
-  },
-  {
-    id: 'brew-ship',
-    label: 'Late-Night Shipping',
-    variant: 'dark',
-    icon: (stroke) => (
-      <g stroke={stroke} strokeWidth="2.1" fill="none" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M11 19h17v10a6 6 0 0 1-6 6h-5a6 6 0 0 1-6-6V19Z" />
-        <path d="M28 21h3.5a3 3 0 0 1 0 6H28" />
-        <path d="M16 10c-1 2 1 3 0 5M22 9c-1 2 1 3 0 5" />
+    icon: (ink) => (
+      <g>
+        <path d="M22 38V14" stroke={ink} strokeWidth="2.4" strokeLinecap="round" />
+        <path d="M22 28c-8-1-12-7-10-13 6 1 10 6 10 13Z" fill={ink} />
+        <path d="M22 23c8-1 12-7 10-13-6 1-10 6-10 13Z" fill={ink} />
+        <circle cx="22" cy="9" r="3" fill={ink} />
+        <path d="M12 37h20" stroke={ink} strokeWidth="2" strokeLinecap="round" />
       </g>
     ),
   },
 ];
 
 // Permuted order on right rail mirrors jackiezhang.co.za asymmetric stamp rhythm
-const RIGHT_ORDER = [3, 6, 1, 4, 7, 0, 5, 2];
+const RIGHT_ORDER = [2, 5, 1, 6, 3, 7, 0, 4];
 const LEFT_STAMPS = Array.from({ length: 4 }, () => STAMP_DEFINITIONS).flat();
 const RIGHT_STAMPS = Array.from({ length: 4 }, () =>
   RIGHT_ORDER.map((idx) => STAMP_DEFINITIONS[idx]),
@@ -122,7 +138,8 @@ const RIGHT_STAMPS = Array.from({ length: 4 }, () =>
 
 function PostageStamp({ stamp }: { stamp: StampDef }) {
   const isCoral = stamp.variant === 'coral';
-  const strokeColor = isCoral ? '#171717' : '#e35342';
+  const ink = isCoral ? '#171717' : '#e35342';
+  const bg = isCoral ? '#e35342' : '#191919';
 
   return (
     <div
@@ -130,18 +147,17 @@ function PostageStamp({ stamp }: { stamp: StampDef }) {
       className={`group relative flex h-[59px] w-[56px] shrink-0 items-center justify-center rounded-[5px] border transition-transform duration-300 hover:scale-105 ${
         isCoral
           ? 'border-[#b93d2e] bg-[#e35342] shadow-[0_3px_10px_rgba(227,83,66,0.22)]'
-          : 'border-[#33302d] bg-[#1a1a1a] shadow-[0_3px_10px_rgba(0,0,0,0.4)]'
+          : 'border-[#33302d] bg-[#191919] shadow-[0_3px_10px_rgba(0,0,0,0.45)]'
       }`}
     >
-      {/* Subtle perforated corner notches */}
       <span
         aria-hidden="true"
         className={`pointer-events-none absolute inset-[3px] rounded-[3px] border border-dashed ${
           isCoral ? 'border-[#171717]/25' : 'border-[#e35342]/30'
         }`}
       />
-      <svg viewBox="0 0 44 44" className="h-9 w-9" aria-hidden="true">
-        {stamp.icon(strokeColor)}
+      <svg viewBox="0 0 44 44" className="h-10 w-10" aria-hidden="true">
+        {stamp.icon(ink, bg)}
       </svg>
     </div>
   );
@@ -150,10 +166,9 @@ function PostageStamp({ stamp }: { stamp: StampDef }) {
 export function StampRails() {
   const leftRailRef = useRef<HTMLDivElement | null>(null);
   const rightRailRef = useRef<HTMLDivElement | null>(null);
-  const upFloatARef = useRef<HTMLDivElement | null>(null);
-  const upFloatBRef = useRef<HTMLDivElement | null>(null);
-  const downDieRef = useRef<HTMLDivElement | null>(null);
-  const footBirdRef = useRef<HTMLDivElement | null>(null);
+  const coffeeRef = useRef<HTMLDivElement | null>(null);
+  const dieRef = useRef<HTMLDivElement | null>(null);
+  const birdTopRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -164,7 +179,6 @@ export function StampRails() {
     const applyParallax = () => {
       rafId = 0;
       const y = window.scrollY;
-      // Modulate within a 488px seamless stamp period while translating 0.5x downward
       const stampOffset = (y * 0.42) % 488;
       if (leftRailRef.current) {
         leftRailRef.current.style.transform = `translate3d(0, ${stampOffset - 488}px, 0)`;
@@ -172,17 +186,14 @@ export function StampRails() {
       if (rightRailRef.current) {
         rightRailRef.current.style.transform = `translate3d(0, ${stampOffset - 488}px, 0)`;
       }
-      if (upFloatARef.current) {
-        upFloatARef.current.style.transform = `translate3d(0, ${-y * 0.08}px, 0)`;
+      if (coffeeRef.current) {
+        coffeeRef.current.style.transform = `translate3d(0, ${-y * 0.08}px, 0) rotate(-4deg)`;
       }
-      if (upFloatBRef.current) {
-        upFloatBRef.current.style.transform = `translate3d(0, ${-y * 0.1}px, 0) rotate(-6deg)`;
+      if (dieRef.current) {
+        dieRef.current.style.transform = `translate3d(0, ${y * 0.08}px, 0) rotate(12deg)`;
       }
-      if (downDieRef.current) {
-        downDieRef.current.style.transform = `translate3d(0, ${y * 0.07}px, 0) rotate(14deg)`;
-      }
-      if (footBirdRef.current) {
-        footBirdRef.current.style.transform = `translate3d(0, ${-y * 0.04}px, 0) rotate(-8deg)`;
+      if (birdTopRef.current) {
+        birdTopRef.current.style.transform = `translate3d(0, ${-y * 0.09}px, 0) rotate(4deg)`;
       }
     };
 
@@ -202,128 +213,75 @@ export function StampRails() {
 
   return (
     <>
-      {/* Subtle fixed noise grain matching reference surface feel */}
       <div
         aria-hidden="true"
         className="noise-overlay pointer-events-none fixed inset-0 z-0"
       />
 
-      {/* Left Fixed Viewport Stamp Rail (with 0.42x seamless scroll parallax) */}
+      {/* Left Fixed Viewport Stamp Rail */}
       <aside
         aria-hidden="true"
         className="pointer-events-none fixed top-0 left-0 z-10 hidden h-screen w-[58px] overflow-hidden xl:block"
       >
-        <div
-          ref={leftRailRef}
-          className="flex flex-col gap-[2px] will-change-transform"
-        >
+        <div ref={leftRailRef} className="flex flex-col gap-[2px] will-change-transform">
           {LEFT_STAMPS.map((stamp, idx) => (
             <PostageStamp key={`left-${stamp.id}-${idx}`} stamp={stamp} />
           ))}
         </div>
       </aside>
 
-      {/* Right Fixed Viewport Stamp Rail (permuted order, 0.42x scroll parallax) */}
+      {/* Right Fixed Viewport Stamp Rail */}
       <aside
         aria-hidden="true"
         className="pointer-events-none fixed top-0 right-0 z-10 hidden h-screen w-[58px] overflow-hidden xl:block"
       >
-        <div
-          ref={rightRailRef}
-          className="flex flex-col gap-[2px] will-change-transform"
-        >
+        <div ref={rightRailRef} className="flex flex-col gap-[2px] will-change-transform">
           {RIGHT_STAMPS.map((stamp, idx) => (
             <PostageStamp key={`right-${stamp.id}-${idx}`} stamp={stamp} />
           ))}
         </div>
       </aside>
 
-      {/* Margin Cream-Ink Editorial Doodles (Hero & Mid-page Parallax) */}
+      {/* Margin Woodcut Chalk Illustrations (mix-blend-screen on the transformed wrapper itself blends directly onto #212121) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 z-0 hidden overflow-hidden xl:block"
+        className="pointer-events-none absolute inset-x-0 top-0 hidden overflow-hidden xl:block"
         style={{ height: '100%' }}
       >
-        {/* Top-left Hero doodle: Pour-over brew / late-night fuel */}
+        {/* Top-left Hero margin: Pour-over Coffee Carafe & Steaming Mug */}
         <div
-          ref={upFloatARef}
-          className="absolute top-[520px] left-[76px] opacity-65 will-change-transform"
+          ref={coffeeRef}
+          className="mix-blend-screen absolute top-[480px] left-[68px] w-[126px] will-change-transform"
         >
-          <svg width="96" height="130" viewBox="0 0 96 130" fill="none">
-            <path
-              d="M26 24h44l-8 34 10 42c1 4-2 8-6 8H30c-4 0-7-4-6-8l10-42-8-34Z"
-              stroke="#f2e3cf"
-              strokeWidth="2.2"
-              strokeLinejoin="round"
-            />
-            <path d="M36 58h24" stroke="#e35342" strokeWidth="2.5" strokeLinecap="round" />
-            <path d="M40 12c-2 4 2 6 0 10M54 10c-2 4 2 6 0 10" stroke="#f2e3cf" strokeWidth="2" strokeLinecap="round" />
-            <text x="27" y="92" fill="#f2e3cf" fontSize="10" fontFamily="monospace" opacity="0.8">
-              CAFFEINE
-            </text>
-          </svg>
+          <img
+            src="/images/art-margin-coffee.jpg"
+            alt=""
+            className="h-auto w-full"
+          />
         </div>
 
-        {/* Top-right Hero doodle: Neural node + noodle/prompt bowl */}
+        {/* Upper-right Hero margin: Perched Woodcut Songbird */}
         <div
-          ref={upFloatBRef}
-          className="absolute top-[340px] right-[74px] opacity-70 will-change-transform"
+          ref={birdTopRef}
+          className="mix-blend-screen absolute top-[260px] right-[68px] w-[122px] will-change-transform"
         >
-          <svg width="118" height="106" viewBox="0 0 118 106" fill="none">
-            <rect x="14" y="16" width="88" height="58" rx="10" stroke="#f2e3cf" strokeWidth="2.2" />
-            <line x1="14" y1="32" x2="102" y2="32" stroke="#f2e3cf" strokeWidth="2" />
-            <circle cx="25" cy="24" r="2.2" fill="#e35342" />
-            <circle cx="34" cy="24" r="2.2" fill="#f2e3cf" />
-            <polyline points="28,46 38,53 28,60" stroke="#e35342" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
-            <line x1="45" y1="60" x2="72" y2="60" stroke="#f2e3cf" strokeWidth="2.4" strokeLinecap="round" />
-            <path d="M76 88l8-10 10 8" stroke="#f2e3cf" strokeWidth="1.8" strokeLinecap="round" opacity="0.6" />
-          </svg>
+          <img
+            src="/images/art-margin-bird.jpg"
+            alt=""
+            className="h-auto w-full"
+          />
         </div>
 
-        {/* Mid-page Right Parallax Polyhedron / Cloud Mesh Node (+0.07x) */}
+        {/* Mid-right Hero/Margin Parallax D20 Polyhedron */}
         <div
-          ref={downDieRef}
-          className="absolute top-[1320px] right-[76px] opacity-65 will-change-transform"
+          ref={dieRef}
+          className="mix-blend-screen absolute top-[880px] right-[68px] w-[122px] will-change-transform"
         >
-          <svg width="116" height="120" viewBox="0 0 116 120" fill="none">
-            <polygon
-              points="58,8 102,34 102,86 58,112 14,86 14,34"
-              stroke="#f2e3cf"
-              strokeWidth="2.2"
-              strokeLinejoin="round"
-            />
-            <polygon
-              points="58,24 88,78 28,78"
-              stroke="#e35342"
-              strokeWidth="2"
-              strokeLinejoin="round"
-            />
-            <line x1="58" y1="8" x2="58" y2="24" stroke="#f2e3cf" strokeWidth="1.8" />
-            <line x1="14" y1="34" x2="28" y2="78" stroke="#f2e3cf" strokeWidth="1.8" />
-            <line x1="102" y1="34" x2="88" y2="78" stroke="#f2e3cf" strokeWidth="1.8" />
-            <text x="48" y="67" fill="#f2e3cf" fontSize="13" fontWeight="bold" fontFamily="monospace">
-              20
-            </text>
-          </svg>
-        </div>
-
-        {/* Lower Left Margin Doodle: Server Blueprint / Folded Map */}
-        <div
-          ref={footBirdRef}
-          className="absolute top-[1680px] left-[76px] opacity-60 will-change-transform"
-        >
-          <svg width="108" height="102" viewBox="0 0 108 102" fill="none">
-            <path
-              d="M12 24l26-10 30 10 26-10v58L68 82 38 72 12 82V24Z"
-              stroke="#f2e3cf"
-              strokeWidth="2.1"
-              strokeLinejoin="round"
-            />
-            <line x1="38" y1="14" x2="38" y2="72" stroke="#f2e3cf" strokeWidth="1.8" strokeDasharray="4 4" />
-            <line x1="68" y1="24" x2="68" y2="82" stroke="#f2e3cf" strokeWidth="1.8" strokeDasharray="4 4" />
-            <path d="M22 44c16-10 30 14 58-2" stroke="#e35342" strokeWidth="2.2" strokeLinecap="round" strokeDasharray="5 4" />
-            <circle cx="80" cy="42" r="4" fill="#e35342" />
-          </svg>
+          <img
+            src="/images/art-margin-d20.jpg"
+            alt=""
+            className="h-auto w-full"
+          />
         </div>
       </div>
     </>
