@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ArrowDownRight } from 'lucide-react';
 import { SITE_CONFIG } from '../data/content';
 import { ResumeDownloadMenu } from './ResumeDownloadMenu';
@@ -35,31 +35,74 @@ const BELIEFS = [
 
 export function HeroNotebook() {
   const [wordIndex, setWordIndex] = useState(0);
+  const topPageRef = useRef<HTMLDivElement | null>(null);
+  const bottomPageRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     const timer = window.setInterval(() => {
       setWordIndex((prev) => (prev + 1) % ROTATING_WORDS.length);
-    }, 2400);
+    }, 2200);
     return () => window.clearInterval(timer);
   }, []);
 
+  // Scroll-driven 3D notebook hinge unfold matching jackiezhang.co.za
+  useEffect(() => {
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) return;
+
+    let rafId = 0;
+
+    const updateFold = () => {
+      rafId = 0;
+      const y = window.scrollY;
+      // Smoothly unfold bottom page between y=0 and y=700
+      const progress = Math.min(Math.max(y / 650, 0), 1);
+
+      if (topPageRef.current) {
+        const topRotate = -3 - progress * 5; // -3deg -> -8deg
+        topPageRef.current.style.transform = `perspective(3800px) rotateX(${topRotate.toFixed(2)}deg)`;
+      }
+
+      if (bottomPageRef.current) {
+        // Starts slightly tilted forward (16deg), lays flat (~0deg) mid-scroll, tilts gently (-9deg) as it exits
+        const bottomRotate = 16 - progress * 25;
+        bottomPageRef.current.style.transform = `perspective(3200px) rotateX(${bottomRotate.toFixed(2)}deg)`;
+      }
+    };
+
+    const onScroll = () => {
+      if (!rafId) rafId = window.requestAnimationFrame(updateFold);
+    };
+
+    updateFold();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
+  }, []);
+
   return (
-    <section id="top" className="relative mx-auto max-w-[1040px] px-4 pt-6 pb-16 sm:px-6">
+    <section id="top" className="relative mx-auto max-w-[1040px] px-4 pt-6 pb-14 sm:px-6">
       {/* Open Red Leather Engineering Notebook */}
       <div className="relative">
-        {/* Decorative red bookmark ribbons peeking from the leather spine */}
+        {/* Decorative red bookmark ribbon tails extending off notebook edges */}
         <div
           aria-hidden="true"
-          className="absolute top-[49%] -left-5 z-0 hidden h-9 w-16 -rotate-6 rounded-l-md bg-[#c24234] shadow-md sm:block"
+          className="absolute top-[50%] -left-5 z-0 hidden h-10 w-20 -rotate-6 rounded-l-md bg-[#c24234] shadow-md sm:block"
         />
         <div
           aria-hidden="true"
-          className="absolute top-[51%] -right-5 z-0 hidden h-9 w-14 rotate-6 rounded-r-md bg-[#c24234] shadow-md sm:block"
+          className="absolute top-[47%] -right-5 z-0 hidden h-16 w-12 rotate-6 rounded-r-md bg-[#c24234] shadow-md sm:block"
         />
 
-        <div className="leather-cover relative z-10 rounded-[36px] p-3 shadow-[0_18px_48px_rgba(0,0,0,0.55)] sm:rounded-[48px] sm:p-5">
-          {/* TOP NOTEBOOK PAGE */}
-          <div className="paper-graph relative overflow-hidden rounded-t-[26px] rounded-b-[6px] border-t border-[#fff6ed]/70 px-6 py-8 text-[#171717] shadow-inner sm:rounded-t-[36px] sm:px-10 sm:py-10">
+        <div className="leather-cover relative z-10 rounded-[36px] p-3 shadow-[0_22px_56px_rgba(0,0,0,0.58)] sm:rounded-[48px] sm:p-5">
+          {/* TOP NOTEBOOK PAGE (tilts slightly back at spine on scroll) */}
+          <div
+            ref={topPageRef}
+            style={{ transformOrigin: '50% 100%' }}
+            className="paper-graph relative overflow-hidden rounded-t-[26px] rounded-b-[6px] border-t border-[#fff6ed]/70 px-6 py-8 text-[#171717] shadow-inner will-change-transform sm:rounded-t-[36px] sm:px-10 sm:py-10"
+          >
             <div className="grid items-center gap-8 lg:grid-cols-12">
               {/* Left Narrative Column (7 cols) */}
               <div className="lg:col-span-7">
@@ -79,10 +122,11 @@ export function HeroNotebook() {
                 <h1 className="font-serif-display mt-3 text-[38px] leading-[1.08] font-bold tracking-tight text-[#e35342] sm:text-[52px]">
                   Systems should feel{' '}
                   <button
+                    key={wordIndex}
                     type="button"
                     onClick={() => setWordIndex((prev) => (prev + 1) % ROTATING_WORDS.length)}
                     title="Click to cycle"
-                    className="font-hand inline-block cursor-pointer text-[44px] font-normal text-[#171717] underline decoration-[#e35342]/60 decoration-wavy underline-offset-8 transition-transform hover:scale-105 sm:text-[58px]"
+                    className="font-hand animate-word-squash inline-block cursor-pointer text-[44px] font-normal text-[#171717] underline decoration-[#e35342]/60 decoration-wavy underline-offset-8 transition-transform hover:scale-105 sm:text-[58px]"
                   >
                     {ROTATING_WORDS[wordIndex]}
                   </button>
@@ -97,7 +141,7 @@ export function HeroNotebook() {
                 <div className="mt-6 flex flex-wrap items-center gap-3">
                   <a
                     href="#projects"
-                    className="pin-focus inline-flex h-10 items-center gap-1.5 rounded-xl bg-[#e35342] px-4 text-[14px] font-bold text-[#fffbf5] shadow-xs transition hover:bg-[#c24234]"
+                    className="pin-focus inline-flex h-10 items-center gap-1.5 rounded-xl bg-[#e35342] px-4 text-[14px] font-bold text-[#fffbf5] shadow-xs transition hover:-translate-y-0.5 hover:bg-[#c24234]"
                   >
                     <span>Explore Cutting Mat</span>
                     <ArrowDownRight className="h-4 w-4" />
@@ -115,7 +159,6 @@ export function HeroNotebook() {
 
               {/* Right Terracotta Sketch & Taped Polaroid Portrait (5 cols) */}
               <div className="relative flex justify-center lg:col-span-5">
-                {/* Hand-drawn terracotta schematic doodles behind portrait */}
                 <svg
                   aria-hidden="true"
                   viewBox="0 0 320 340"
@@ -143,8 +186,7 @@ export function HeroNotebook() {
                 </svg>
 
                 {/* Taped Polaroid Portrait */}
-                <div className="relative z-10 w-64 rotate-2 rounded-sm bg-[#fffbf5] p-3 pb-5 shadow-[0_12px_28px_rgba(23,23,23,0.22)] transition-transform duration-300 hover:rotate-0 sm:w-72">
-                  {/* Red washi tape strip */}
+                <div className="relative z-10 w-64 rotate-2 rounded-sm bg-[#fffbf5] p-3 pb-5 shadow-[0_12px_28px_rgba(23,23,23,0.22)] transition-transform duration-300 hover:scale-[1.02] hover:rotate-0 sm:w-72">
                   <div
                     aria-hidden="true"
                     className="absolute -top-3 left-1/2 h-6 w-20 -translate-x-1/2 -rotate-2 bg-[#e35342]/80 shadow-xs"
@@ -177,21 +219,21 @@ export function HeroNotebook() {
             </span>
           </div>
 
-          {/* BOTTOM NOTEBOOK PAGE — "3 things I strongly believe in" */}
-          <div className="paper-graph relative overflow-hidden rounded-t-[6px] rounded-b-[26px] border-b border-[#000000]/20 px-6 py-8 text-[#171717] sm:rounded-b-[36px] sm:px-10 sm:py-10">
+          {/* BOTTOM NOTEBOOK PAGE — 3D Hinged Fold-Open Page */}
+          <div
+            ref={bottomPageRef}
+            style={{ transformOrigin: '50% 0%' }}
+            className="paper-graph relative overflow-hidden rounded-t-[6px] rounded-b-[26px] border-b border-[#000000]/20 px-6 py-8 text-[#171717] will-change-transform sm:rounded-b-[36px] sm:px-10 sm:py-10"
+          >
             <h2 className="font-serif-display text-[26px] font-bold text-[#e35342] sm:text-[32px]">
               3 things I engineer around
             </h2>
 
             <div className="mt-6 space-y-5">
               {BELIEFS.map((item, idx) => (
-                <div
-                  key={item.title}
-                  className="grid items-center gap-4 lg:grid-cols-12"
-                >
-                  {/* Tactile Paper Scrap (7 cols) */}
+                <div key={item.title} className="grid items-center gap-4 lg:grid-cols-12">
                   <div
-                    className={`relative rounded-xl border border-[#171717]/15 p-5 shadow-[0_6px_14px_rgba(23,23,23,0.09)] lg:col-span-7 ${item.paperClass}`}
+                    className={`relative rounded-xl border border-[#171717]/15 p-5 shadow-[0_6px_14px_rgba(23,23,23,0.09)] transition-transform duration-300 hover:rotate-0 lg:col-span-7 ${item.paperClass}`}
                   >
                     {item.clip && (
                       <svg
@@ -219,7 +261,6 @@ export function HeroNotebook() {
                     <p className="mt-1.5 text-[14px] leading-[1.5] text-[#44403c]">{item.body}</p>
                   </div>
 
-                  {/* Verified Proof Callout (5 cols) */}
                   <div className="rounded-xl border border-dashed border-[#e35342]/60 bg-[#fffbf5]/90 p-4 lg:col-span-5">
                     <div className="font-hand text-[24px] leading-none text-[#e35342]">
                       {item.proofLabel}

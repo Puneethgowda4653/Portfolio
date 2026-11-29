@@ -1,6 +1,7 @@
 import { StampRails } from './components/StampRails';
 import { Navbar } from './components/Navbar';
 import { HeroNotebook } from './components/HeroNotebook';
+import { PrinciplesScrollDeck } from './components/PrinciplesScrollDeck';
 import { CuttingMatProjects } from './components/CuttingMatProjects';
 import { FolderExperienceSkills } from './components/FolderExperienceSkills';
 import { BlogSection } from './components/BlogSection';
@@ -14,6 +15,7 @@ export function App() {
       <Navbar />
       <main>
         <HeroNotebook />
+        <PrinciplesScrollDeck />
         <CuttingMatProjects />
         <FolderExperienceSkills />
         <BlogSection />

@@ -60,8 +60,45 @@ export function ChecklistFooter() {
       className="relative scroll-mt-16 border-t border-white/10 bg-[#212121] pt-14 text-[#f2e3cf]"
     >
       {/* Interactive "What I look for" Cream Notebook Checklist + Direct Contact */}
-      <div className="mx-auto max-w-[1160px] px-4 pb-16 sm:px-8">
-        <div className="paper-kraft overflow-hidden rounded-2xl border-2 border-[#d4c4b0] p-6 text-[#171717] shadow-[0_24px_60px_rgba(0,0,0,0.45)] sm:p-10">
+      <div className="relative mx-auto max-w-[1160px] px-4 pb-12 sm:px-8">
+        {/* Left botanical & Right perched bird cream-ink footer doodles matching reference */}
+        <svg
+          aria-hidden="true"
+          width="110"
+          height="130"
+          viewBox="0 0 110 130"
+          fill="none"
+          className="pointer-events-none absolute top-14 -left-16 hidden -rotate-12 opacity-55 xl:block"
+        >
+          <path d="M55 112V48" stroke="#f2e3cf" strokeWidth="2.2" strokeLinecap="round" />
+          <path d="M55 78c-18-8-26-24-12-34 12 8 14 22 12 34Z" stroke="#f2e3cf" strokeWidth="2" />
+          <path d="M55 66c18-10 28-22 16-34-12 6-16 20-16 34Z" stroke="#e35342" strokeWidth="2" />
+          <circle cx="34" cy="24" r="6" stroke="#f2e3cf" strokeWidth="1.8" />
+        </svg>
+
+        <svg
+          aria-hidden="true"
+          width="112"
+          height="112"
+          viewBox="0 0 112 112"
+          fill="none"
+          className="pointer-events-none absolute right-[-64px] bottom-14 hidden opacity-55 xl:block"
+        >
+          <path
+            d="M32 76c0-22 14-36 30-36 10 0 18 6 22 14l10-4-5 12c2 8 0 18-8 24H32Z"
+            stroke="#f2e3cf"
+            strokeWidth="2.1"
+            strokeLinejoin="round"
+          />
+          <circle cx="72" cy="52" r="2.2" fill="#e35342" />
+          <path d="M44 86v14M62 86v14M22 100h64" stroke="#f2e3cf" strokeWidth="2" strokeLinecap="round" />
+        </svg>
+
+        <div
+          className={`paper-kraft overflow-hidden rounded-2xl border-2 border-[#d4c4b0] p-6 text-[#171717] shadow-[0_24px_60px_rgba(0,0,0,0.45)] transition-transform duration-500 sm:p-10 ${
+            allThreeChecked ? '-rotate-[0.7deg]' : ''
+          }`}
+        >
           <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
             {/* Left 7 Cols: Interactive 3-Checkbox Criteria & Direct Actions */}
             <div className="lg:col-span-7">
@@ -341,6 +378,31 @@ export function ChecklistFooter() {
               </div>
             </div>
           </div>
+        </div>
+
+        {/* Smiling Retro CRT Terminal Doodle -> swaps to celebration banner on 3/3 checked */}
+        <div className="mt-8 flex justify-center">
+          {allThreeChecked ? (
+            <div className="inline-flex items-center gap-3 rounded-2xl border-2 border-dashed border-[#e35342] bg-[#171717] px-5 py-3 shadow-lg transition-all">
+              <span className="font-hand text-2xl text-[#e35342]">
+                ✨ All 3 aligned — we have much to build!
+              </span>
+            </div>
+          ) : (
+            <div className="animate-float-gentle flex flex-col items-center opacity-80">
+              <svg width="110" height="84" viewBox="0 0 110 84" fill="none">
+                <rect x="20" y="10" width="70" height="50" rx="8" stroke="#f2e3cf" strokeWidth="2.2" />
+                <rect x="28" y="18" width="54" height="32" rx="4" stroke="#e35342" strokeWidth="1.8" />
+                <circle cx="45" cy="31" r="2.2" fill="#f2e3cf" />
+                <circle cx="65" cy="31" r="2.2" fill="#f2e3cf" />
+                <path d="M46 39c4 4 14 4 18 0" stroke="#f2e3cf" strokeWidth="2" strokeLinecap="round" />
+                <path d="M35 60h40l8 14H27l8-14Z" stroke="#f2e3cf" strokeWidth="2" strokeLinejoin="round" />
+              </svg>
+              <span className="font-mono-tech mt-1 text-[10px] uppercase tracking-widest text-[#f2e3cf]/50">
+                Tick remaining items above
+              </span>
+            </div>
+          )}
         </div>
       </div>
 

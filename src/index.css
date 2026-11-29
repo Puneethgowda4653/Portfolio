@@ -33,6 +33,13 @@
   font-family: var(--font-mono);
 }
 
+/* Subtle tactile paper/desk noise overlay */
+.noise-overlay {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 0);
+  background-size: 4px 4px;
+  mix-blend-mode: soft-light;
+}
+
 /* Tactile cream graph paper */
 .paper-graph {
   background-color: #f2e3cf;
@@ -80,10 +87,10 @@
 /* Die-cut white sticker card */
 .sticker-card {
   background-color: #fffbf5;
-  border: 5px solid #fffbf5;
+  border: 6px solid #fffbf5;
   box-shadow:
-    0 6px 18px rgba(0, 0, 0, 0.34),
-    0 1px 3px rgba(0, 0, 0, 0.28);
+    0 10px 26px rgba(0, 0, 0, 0.36),
+    0 2px 6px rgba(0, 0, 0, 0.28);
 }
 
 /* Torn spiral paper edge (top) */
@@ -91,6 +98,70 @@
   background-image: radial-gradient(circle at 12px 0px, #181a18 6px, transparent 6.5px);
   background-size: 24px 12px;
   background-repeat: repeat-x;
+}
+
+/* Scrolling footer ticker marquee */
+@keyframes marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-33.3333%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 28s linear infinite;
+}
+
+/* Hero squash-and-stretch headline word pop */
+@keyframes word-squash {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.96, 1.08);
+  }
+  55% {
+    opacity: 1;
+    transform: translateY(-1px) scale(1.02, 0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1, 1);
+  }
+}
+
+.animate-word-squash {
+  display: inline-block;
+  transform-origin: center bottom;
+  animation: word-squash 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes float-gentle {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-5px) rotate(1.5deg);
+  }
+}
+
+.animate-float-gentle {
+  animation: float-gentle 5.5s ease-in-out infinite;
+}
+
+/* Scroll-triggered entrance reveal */
+.reveal-card {
+  opacity: 0;
+  transform: translate3d(0, 26px, 0) scale(0.985);
+  transition:
+    opacity 560ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-card.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
 }
 
 /* Focus ring */
@@ -102,6 +173,15 @@
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .animate-marquee,
+  .animate-word-squash,
+  .animate-float-gentle {
+    animation: none !important;
+  }
+  .reveal-card {
+    opacity: 1 !important;
+    transform: none !important;
   }
   *,
   *::before,
