@@ -1,33 +1,104 @@
 @import "tailwindcss";
-@custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-display: "Manrope", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif-display: "Averia Serif Libre", Georgia, Cambria, serif;
+  --font-hand: "Delicious Handrawn", cursive, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
 @layer base {
   html {
+    background-color: #212121;
+    color: #f2e3cf;
     font-family: var(--font-sans);
     scroll-behavior: smooth;
   }
 
   body {
     overflow-x: hidden;
+    background-color: #212121;
   }
 }
 
-.font-pin-display {
-  font-family: var(--font-display);
+.font-serif-display {
+  font-family: var(--font-serif-display);
 }
 
-/* Accessible double-ring focus */
+.font-hand {
+  font-family: var(--font-hand);
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono);
+}
+
+/* Tactile cream graph paper */
+.paper-graph {
+  background-color: #f2e3cf;
+  background-image:
+    linear-gradient(to right, rgba(194, 66, 52, 0.11) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(194, 66, 52, 0.11) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Lined scrap paper */
+.paper-lined {
+  background-color: #f5ece3;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 25px,
+    rgba(39, 84, 169, 0.16) 25px,
+    rgba(39, 84, 169, 0.16) 26px
+  );
+}
+
+/* Kraft scrap paper */
+.paper-kraft {
+  background-color: #e4cfa9;
+  background-image: radial-gradient(rgba(23, 23, 23, 0.05) 1px, transparent 0);
+  background-size: 12px 12px;
+}
+
+/* Self-healing dark cutting mat grid */
+.cutting-mat {
+  background-color: #181a18;
+  background-image:
+    linear-gradient(to right, rgba(242, 227, 207, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(242, 227, 207, 0.07) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Leather red cover subtle grain */
+.leather-cover {
+  background-color: #e35342;
+  background-image: radial-gradient(rgba(23, 23, 23, 0.12) 1px, transparent 0);
+  background-size: 6px 6px;
+}
+
+/* Die-cut white sticker card */
+.sticker-card {
+  background-color: #fffbf5;
+  border: 5px solid #fffbf5;
+  box-shadow:
+    0 6px 18px rgba(0, 0, 0, 0.34),
+    0 1px 3px rgba(0, 0, 0, 0.28);
+}
+
+/* Torn spiral paper edge (top) */
+.spiral-edge {
+  background-image: radial-gradient(circle at 12px 0px, #181a18 6px, transparent 6.5px);
+  background-size: 24px 12px;
+  background-repeat: repeat-x;
+}
+
+/* Focus ring */
 .pin-focus:focus-visible {
-  outline: 4px solid #435ee5;
+  outline: 3px solid #edbe24;
   outline-offset: 2px;
 }
 
-/* Respect reduced motion */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -41,20 +112,19 @@
   }
 }
 
-/* Custom scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: transparent;
+  background: #171717;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #c8c8c1;
+  background: #44403c;
   border-radius: 9999px;
 }
 
-.dark ::-webkit-scrollbar-thumb {
-  background: #3a3d45;
+::-webkit-scrollbar-thumb:hover {
+  background: #e35342;
 }

@@ -249,16 +249,16 @@ export function TechBadge({
   logoClassName = 'h-3.5 w-3.5',
 }: TechBadgeProps) {
   const baseClass = highlighted
-    ? 'bg-[#e60023] text-[#ffffff]'
+    ? 'bg-[#e35342] text-[#fffbf5]'
     : dimmed
-      ? 'bg-[#f6f6f3] text-[#91918c] opacity-50 dark:bg-[#1a1c20] dark:text-[#71717a]'
+      ? 'bg-[#e5d5bf]/60 text-[#78716c] opacity-55'
       : tone === 'canvas'
-        ? 'border border-[#e5e5e0] bg-[#ffffff] text-[#000000] dark:border-[#2a2d35] dark:bg-[#1f2228] dark:text-[#f3f4f6]'
-        : 'bg-[#f6f6f3] text-[#000000] dark:bg-[#1f2228] dark:text-[#f3f4f6]';
+        ? 'border border-[#d4c4b0] bg-[#fffbf5] text-[#171717]'
+        : 'border border-[#d4c4b0] bg-[#f2e3cf] text-[#171717]';
 
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[12px] leading-none font-semibold transition-colors ${baseClass}`}
+      className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[12px] leading-none font-medium transition-colors ${baseClass}`}
     >
       <TechLogo name={label} className={logoClassName} />
       <span>{label}</span>
@@ -292,15 +292,15 @@ const MARQUEE_STACK = [
 export function TechLogoMarquee() {
   const doubled = [...MARQUEE_STACK, ...MARQUEE_STACK];
   return (
-    <div className="relative overflow-hidden rounded-[16px] bg-[#f6f6f3] py-3 dark:bg-[#1a1c20]">
-      <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-12 bg-gradient-to-r from-[#f6f6f3] to-transparent dark:from-[#1a1c20]" />
-      <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-12 bg-gradient-to-l from-[#f6f6f3] to-transparent dark:from-[#1a1c20]" />
+    <div className="relative overflow-hidden rounded-xl border border-[#3a3632] bg-[#171717] py-3">
+      <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-12 bg-gradient-to-r from-[#171717] to-transparent" />
+      <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-12 bg-gradient-to-l from-[#171717] to-transparent" />
 
       <div className="flex w-max animate-[marquee_38s_linear_infinite] items-center gap-2 px-4 hover:[animation-play-state:paused]">
         {doubled.map((item, idx) => (
           <div
             key={`${item}-${idx}`}
-            className="inline-flex shrink-0 items-center gap-2 rounded-full bg-[#ffffff] px-3.5 py-2 text-[13px] font-semibold text-[#000000] dark:bg-[#24272f] dark:text-[#f3f4f6]"
+            className="inline-flex shrink-0 items-center gap-2 rounded-full border border-[#d4c4b0] bg-[#fffbf5] px-3.5 py-1.5 text-[12px] font-semibold text-[#171717]"
           >
             <TechLogo name={item} className="h-4 w-4" />
             <span>{item}</span>
